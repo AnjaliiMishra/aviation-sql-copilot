@@ -1,11 +1,20 @@
 import html
+import os
 import time
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from agent import agent
+# On Streamlit Cloud, the API key comes from the app's Secrets.
+# Locally it comes from the .env file, so a missing secrets file is fine.
+try:
+    if "GOOGLE_API_KEY" in st.secrets:
+        os.environ["GOOGLE_API_KEY"] = st.secrets["GOOGLE_API_KEY"]
+except Exception:
+    pass
+
+from agent import agent  # noqa: E402
 
 NAVY = "#0B2545"
 TABLEAU_URL = "https://public.tableau.com/app/profile/anjali.mishra2889/viz/india_aviation/MarketOverview"
