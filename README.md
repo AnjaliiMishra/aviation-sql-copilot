@@ -4,6 +4,15 @@ Ask questions about Indian domestic aviation in plain English. An AI agent write
 
 **Live app:** https://aviation-sql-copilot-1217.streamlit.app
 
+## Demo
+
+
+
+https://github.com/user-attachments/assets/2bddcf12-7b5b-4b2e-84ff-bf526ce2aa2c
+
+
+
+
 ![Aviation SQL Copilot](docs/images/app.png)
 
 ## Why I built it
