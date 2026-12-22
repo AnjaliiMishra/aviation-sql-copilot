@@ -4,14 +4,11 @@ Ask questions about Indian domestic aviation in plain English. An AI agent write
 
 **Live app:** https://aviation-sql-copilot-1217.streamlit.app
 
+**Project report:** [Black Box Analytics Report (PDF)](reports/Black_Box_Analytics_Report.pdf)
+
 ## Demo
 
-
-
 https://github.com/user-attachments/assets/2bddcf12-7b5b-4b2e-84ff-bf526ce2aa2c
-
-
-
 
 ![Aviation SQL Copilot](docs/images/app.png)
 
@@ -33,9 +30,9 @@ The agent is built with LangGraph as a small graph:
 
 I tested the agent on 20 questions with known answers, checked against my SQL from the earlier project (market share, on-time performance, cancellations, complaints, passengers and load factor).
 
-| Metric | Result |
-|---|---|
-| Correct answers | 20 / 20 |
+| Metric                        | Result      |
+| ----------------------------- | ----------- |
+| Correct answers               | 20 / 20     |
 | Average response time (local) | 4.3 seconds |
 
 The test is in [`tests/eval.py`](tests/eval.py) and full results are in [`tests/results.csv`](tests/results.csv).
