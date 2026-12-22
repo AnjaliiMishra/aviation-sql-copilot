@@ -215,22 +215,6 @@ def make_chart(df):
     return fig
 
 
-# ======================= SIDEBAR =======================
-with st.sidebar:
-    st.markdown('<div class="side-title">Recent questions</div>', unsafe_allow_html=True)
-    if st.session_state["history"]:
-        for i, past_q in enumerate(reversed(st.session_state["history"][-8:])):
-            st.button(past_q, key=f"hist_{i}", width="stretch",
-                      on_click=ask_again, args=(past_q,))
-    else:
-        st.markdown('<div class="side-empty">Your questions will appear here.</div>',
-                    unsafe_allow_html=True)
-    st.markdown(
-        '<div class="side-foot">Data: DGCA monthly domestic traffic reports, '
-        "January to October 2026.<br>Queries are read-only.</div>",
-        unsafe_allow_html=True,
-    )
-
 # ======================= NAVBAR =======================
 PLANE_SVG = (
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" '
@@ -375,3 +359,20 @@ st.markdown(
     f' · <a href="{TABLEAU_URL}" target="_blank">Tableau dashboards</a></div>',
     unsafe_allow_html=True,
 )
+
+
+# ======================= SIDEBAR =======================
+with st.sidebar:
+    st.markdown('<div class="side-title">Recent questions</div>', unsafe_allow_html=True)
+    if st.session_state["history"]:
+        for i, past_q in enumerate(reversed(st.session_state["history"][-8:])):
+            st.button(past_q, key=f"hist_{i}", width="stretch",
+                      on_click=ask_again, args=(past_q,))
+    else:
+        st.markdown('<div class="side-empty">Your questions will appear here.</div>',
+                    unsafe_allow_html=True)
+    st.markdown(
+        '<div class="side-foot">Data: DGCA monthly domestic traffic reports, '
+        "January to October 2026.<br>Queries are read-only.</div>",
+        unsafe_allow_html=True,
+    )
