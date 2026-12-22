@@ -184,7 +184,8 @@ def make_chart(df):
     else:
         return None
 
-    y_cols = [c for c in num_cols if c != x]
+    skip_words = ("month", "year", "date", "_id")
+    y_cols = [c for c in num_cols if c != x and not any(w in c.lower() for w in skip_words)]
     if not y_cols:
         return None
     y = y_cols[0]
