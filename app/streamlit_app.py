@@ -1,5 +1,6 @@
 import html
 import os
+import re
 import time
 
 import pandas as pd
@@ -295,17 +296,35 @@ if run and question:
 
     rows = result.get("rows") or []
     columns = result.get("columns") or []
-    ok = bool(rows)
-    badge = '<span class="badge">Answered</span>' if ok else '<span class="badge warn">Not in data</span>'
+    sql_text = result.get("sql", "") or ""
+
+    # If the query never reads FROM a table, the answer came from the model, not the data
+    from_data = re.search(r"\bfrom\b", sql_text.lower()) is not None
+    general = bool(rows) and not from_data
+
+    if general:
+        badge = '<span class="badge" style="color:#475569;background:#E2E8F0;">General knowledge</span>'
+        note = (
+            '<div style="font-size:13px;color:#92400E;background:#FEF3C7;border-radius:8px;'
+            'padding:8px 12px;margin-bottom:10px;">This answer is not from the DGCA dataset. '
+            "It comes from the AI model's general knowledge, so please verify it.</div>"
+        )
+    elif rows:
+        badge = '<span class="badge">Answered</span>'
+        note = ""
+    else:
+        badge = '<span class="badge warn">Not in data</span>'
+        note = ""
 
     st.markdown(
         f"""
 <div class="answer-card">
 <div class="answer-head"><div class="answer-label">Answer</div>{badge}</div>
 <div class="answer-q">{html.escape(question)}</div>
+{note}
 <div class="answer-text">{html.escape(result["answer"])}</div>
 <div class="stats">
-<div><div class="stat-value">{len(rows)}</div><div class="stat-label">rows returned</div></div>
+<div><div class="stat-value">{0 if general else len(rows)}</div><div class="stat-label">rows from data</div></div>
 <div><div class="stat-value">{result.get("attempts")}</div><div class="stat-label">SQL attempts</div></div>
 <div><div class="stat-value">{seconds:.1f}s</div><div class="stat-label">response time</div></div>
 </div>
@@ -314,7 +333,7 @@ if run and question:
         unsafe_allow_html=True,
     )
 
-    df = pd.DataFrame(rows, columns=columns) if rows else None
+    df = pd.DataFrame(rows, columns=columns) if (rows and not general) else None
     fig = make_chart(df)
 
     if df is not None:
@@ -335,9 +354,11 @@ if run and question:
 
     with st.container(border=True, key="card_sql"):
         with st.expander("SQL written by the agent"):
-            st.code(result.get("sql", ""), language="sql")
-            st.caption("Checked as read-only before running.")
-
+            st.code(sql_text, language="sql")
+            if general:
+                st.caption("This query does not read any table, so the answer is not from the data.")
+            else:
+                st.caption("Checked as read-only before running.")
 # ======================= HOW IT WORKS =======================
 st.markdown('<div class="section-label" style="margin-top:36px;">How it works</div>', unsafe_allow_html=True)
 st.markdown(
