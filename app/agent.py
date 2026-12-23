@@ -9,7 +9,7 @@ from langgraph.graph import StateGraph, END
 from db import get_schema, run_query
 
 load_dotenv()
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
 
 MAX_RETRIES = 2
 BLOCKED_WORDS = ["insert", "update", "delete", "drop", "alter", "create", "attach", "pragma"]
@@ -65,6 +65,7 @@ Rules:
 - Always return the numbers used to answer (for example market share or OTP), not just names.
 - Prefer the view v_monthly_airline when it has the columns you need.
 - month_id is in YYYYMM format, for example 202610 means October 2026.
+- When ranking or finding the best/worst, exclude missing values with: column IS NOT NULL.
 - Return only the SQL query. No explanation, no markdown.
 
 Database schema:

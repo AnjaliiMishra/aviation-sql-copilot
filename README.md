@@ -30,10 +30,10 @@ The agent is built with LangGraph as a small graph:
 
 I tested the agent on 20 questions with known answers, checked against my SQL from the earlier project (market share, on-time performance, cancellations, complaints, passengers and load factor).
 
-| Metric                        | Result      |
-| ----------------------------- | ----------- |
-| Correct answers               | 20 / 20     |
-| Average response time (local) | 4.3 seconds |
+| Metric                        | Result        |
+| ----------------------------- | ------------- |
+| Correct answers               | 20 / 20      |
+| Average response time (local) | 2.4 s seconds |
 
 The test is in [`tests/eval.py`](tests/eval.py) and full results are in [`tests/results.csv`](tests/results.csv).
 
